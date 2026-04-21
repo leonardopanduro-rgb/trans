@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.ApplicationEventPublisherAware;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.week05lab01.inventory.domain.InventoryService;
 import org.week05lab01.inventory.events.InventoryUpdateEvent;
 import org.week05lab01.orderDetail.infrastructure.OrderDetailRepository;
@@ -28,6 +29,7 @@ public class OrderDetailService implements ApplicationEventPublisherAware {
         return repository.findAll();
     }
 
+    @Transactional
     public void save(OrderDetail orderDetail) {
         repository.save(orderDetail);
         publisher.publishEvent(new InventoryUpdateEvent(this, orderDetail.getProduct(), orderDetail.getQuantity()));

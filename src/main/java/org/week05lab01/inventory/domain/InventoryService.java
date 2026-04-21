@@ -4,6 +4,8 @@ import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
+import org.springframework.transaction.annotation.Transactional;
 import org.week05lab01.inventory.infrastructure.InventoryRepository;
 import org.week05lab01.product.domain.Product;
 
@@ -32,6 +34,7 @@ public class InventoryService {
         }
     }
 
+    @Transactional(isolation = Isolation.REPEATABLE_READ)
     public void reduceStock(Product product, Integer quantity) {
         Inventory inventory = repository.findByProductId(product.getId());
 
